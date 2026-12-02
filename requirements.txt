@@ -1,0 +1,4 @@
+numpy
+scipy
+pandapower>=3.0
+power-grid-model>=1.13
