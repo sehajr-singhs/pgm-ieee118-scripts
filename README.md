@@ -22,6 +22,7 @@ python check_pgm.py out/ieee118-time-series --batch         # PGM batch Newton-R
 - `make_ieee118.py`: converts the case the same way as the `ieee14` and `matpower-case300` cases (all nodes at 100 kV, every branch as a `generic_branch`, PV generators as `sym_gen` plus `voltage_regulator`, the slack as a stiff `source`, fixed shunts as `shunt`). The expected output comes from an independent polar Newton-Raphson on the MATPOWER bus admittance matrix (MATPOWER branch model, flat start, no reactive power limits) solved to a mismatch below 1e-13 p.u., with angles relative to the slack bus. It is then checked against pandapower's own MATPOWER conversion of the same file.
 - `make_ieee118_ts.py`: 24 hourly scenarios that scale every load (P and Q) and every non-slack generator's P by the IEEE RTS winter-weekday profile, solved and checked per hour the same way, plus a check against PGM's batch Newton-Raphson.
 - `check_pgm.py`: runs PGM on a generated case and reports the largest difference from the expected output.
+- `qlim_reference.py`: the same Newton-Raphson with the MATPOWER generator Q limits and PV/PQ switching in both directions, as a reference for [#1738](https://github.com/PowerGridModel/power-grid-model/issues/1738). With the case's limits, 6 generators end at a limit (buses 19, 32, 34, 92, 103, 105) and the generator at bus 1 stays in voltage control at -3.104 Mvar, 0.955 p.u.
 
 ## Results on my machine (pandapower 3.5.6, PGM 1.13)
 
